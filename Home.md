@@ -31,7 +31,7 @@
 # [Theme App Extension](https://shopify.dev/docs/apps/online-store/theme-app-extensions)
 
 ## Theme editor and storefront working with App proxies
-[Demo](https://github.com/benzookapi/shopify-barebone-app-sample/assets/899580/835b29fe-80ac-459e-ba01-b12d9afacac9)
+[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263051579-835b29fe-80ac-459e-ba01-b12d9afacac9.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082621Z&X-Amz-Expires=300&X-Amz-Signature=f8b0b4060071308db91405c4b0d771438293f06368de2cec5f11ccbbd8a97663&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
 - [Dev. doc](https://shopify.dev/docs/apps/online-store/app-proxies)
 - [Get the code](../blob/main/extensions/my-theme-app-ext/blocks/app-embed-block.liquid)
 - [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+/appproxy&type=code)
