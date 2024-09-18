@@ -104,7 +104,7 @@
 - [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+barebone_cart_attribute&type=code)
 
 ### Note
-**Browser back doesn't work from checkout to cart page because it cashes the previous value in the cart page.**
+***Browser back doesn't work from checkout to cart page because it cashes the previous value in the cart page.**
 
 # [Order Management](https://shopify.dev/docs/apps/fulfillment/order-management-apps)
 
