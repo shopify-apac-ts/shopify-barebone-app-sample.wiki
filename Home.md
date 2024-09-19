@@ -98,13 +98,14 @@
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/checkoutapi#properties-propertydetail-applycartlineschange)
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
-## Set cart attributes in checkout in combination with Liquid and JavaScript in Theme App Extension
-[Demo](https://github.com/user-attachments/assets/215ea965-0fe7-4e17-a5c3-c3dea540f75f)
+## Set cart attributes in checkout in combination with Liquid and JavaScript in theme
+[Demo](https://github.com/user-attachments/assets/25527156-93e2-4441-baee-bf020eb36e5b)
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/attributes)
 - [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+barebone_cart_attribute&type=code)
 
 ### TIPS
-***Note that browser back doesn't work from checkout to cart page because it cashes the previous value and not Shopify's issue.**
+- ***Note that browser back doesn't work from checkout to cart page because it cashes the previous value and not Shopify's issue.**
+- ***If you want to clear the attribute value, set empty (zero length) string in Liquid form or Checkout UI Extension API**
 
 # [Order Management](https://shopify.dev/docs/apps/fulfillment/order-management-apps)
 
