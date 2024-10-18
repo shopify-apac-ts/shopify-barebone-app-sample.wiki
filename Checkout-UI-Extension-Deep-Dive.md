@@ -1,0 +1,123 @@
+This document describes about how [Checkout UI Extensions](https://shopify.dev/docs/api/checkout-ui-extensions) get loaded and work in browsers as [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API), which helps you to integrate them effectively and avoid pitfalls of unexpected issues.
+
+## 1. Resources before deep dive
+- [Shopify developer site resources](https://shopify.dev/docs/api/checkout-ui-extensions#resources)
+- [Remote UI repository](https://github.com/Shopify/remote-dom/tree/remote-ui) (used by the extension internally)
+- [Worker in Web Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Worker) (postMessage() is used by Remote UI above)
+- [This sample app's code](../tree/main/extensions/my-checkout-ui-ext-2)
+
+## 2. How Checkout UI Extensions work inside
+Let's have a look at the following demo that accepts discount codes in [cart attributes](https://shopify.dev/docs/storefronts/themes/architecture/templates/cart#support-cart-notes-and-attributes) to apply to checkout and change them in checkout to put back to the cart attribute, which means buyers can set discount codes in cart and checkout both. 
+This demo also renders the metafields of shop and line items used by [this demo](../wiki#provide-the-same-upsell-and-review-as-post-purchase-with-ip-address-blocking) and **outputs many console log lines until the values get retrieved, and also shows the same code as [the source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in a Web Worker instance**, which gives you a hint of understanding how Checkout UI Extensions work inside.
+
+[Demo](https://github.com/user-attachments/assets/7f6c85a9-e317-42db-9ea2-ab567eb587d7)
+
+The following diagram is the overview showing the relationship among extension source code, its instance, and Web Worker instances based on the behavior above.
+
+<div align="center">
+<img width="1501" alt="Checkout-UI-Extension-architecture" src="https://github.com/user-attachments/assets/d6bb42a7-568f-4993-b66a-b4610e9ebefb">
+
+</div>
+
+_*NOTE THAT the Web Worker mapping above is just an image, the actual file mapping and assembling structure differs based on the timing and how extensions are set in the checkout editor, etc._
+
+### 2-1. Understanding the relation among source codes, extension targets, and Web Workers
+The following diagram shows the relationship among extension, source code and extension targets. In an extension, a target can have a single source code (to be more accurate, single `function` to register) only and the source codes (functions) are assembled to a single Web Worker for the extension.
+
+```mermaid
+---
+config:
+  layout: elk
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: LINEAR_SEGMENTS
+  look: default
+  theme: default
+---
+flowchart LR
+
+  subgraph EX1["Extension 2"]
+    srcD1(src/Fizz.jsx<br/>Func-A)
+    srcS1(src/Buzz.jsx<br/>Func-B<br/>Func-C)
+  end
+
+  subgraph EX2["Extension 1"]
+    srcD2(src/Hello.jsx<br/>Func-A)
+    srcS2(src/World.jsx<br/>Func-B)
+  end
+  
+  subgraph TG1["Checkout Targets"]
+    tS1(Static: purchase.checkout.actions.render-before)
+    tD(Dynamic: purchase.checkout.block.render)    
+    tS2(Static: purchase.checkout.contact.render-after)
+  end
+
+  subgraph WW1["Web Worker of Extension 2"]
+    srcW1(456/yyy.js<br/>Fizz.Func-A<br/>Buzz.Func-B<br/>Buzz.Func-C)
+  end
+
+  subgraph WW2["Web Worker of Extension 1"]
+    srcW2(123/xxx.js<br/>Hello.Func-A<br/>World.Func-B)
+  end
+
+
+
+srcD1 --> tD
+srcS1 --> tS1
+srcS1 --> tS2
+srcD1 -.->|❌| tS1
+
+srcD2 --> tD
+srcS2 --> tS1
+srcS2 -.->|❌| tD
+
+tD --> srcW1 
+tS1 --> srcW1
+tS2 --> srcW1
+tD --> srcW2
+tS1 --> srcW2
+
+EX1 ==> WW1
+
+EX2 ==> WW2
+
+classDef extension stroke-width:4px
+classDef source fill:#FFFFFF
+classDef worker fill:#E5FFBF
+classDef static fill:#FFC0CB
+classDef dynamic fill:#BFBFFF
+
+class EX1 extension
+class EX2 extension
+class WW1 extension
+class WW2 extension
+class srcD1 source
+class srcS1 source
+class srcD2 source
+class srcS2 source
+class srcW1 worker
+class srcW2 worker
+class tS1 static
+class tS2 static
+class tD dynamic
+
+```
+- You can check _separated functions in separated source files_ (in the `Hello.jsx` + `World.jsx` case above) in [these extension codes](../tree/main/extensions/my-checkout-ui-ext/src) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext/shopify.extension.toml). 
+- You can check _separated functions in a single file_ (in the `Buzz.jsx` case above) in [this extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml). 
+- If you set duplicated source codes (functions) to a single target in a configuration file, `shopify app deploy` command produces an  error with a message like `Duplicate targets found: purchase.checkout.block.render Extension point targets must be unique`.
+
+#### How to create a common (shared) code among functions
+- In _a single source file_ (in the `Buzz.jsx` case above), simply create a function in it to be called by each registered function (you can check `commonFuncInFile` in [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx)).
+- Among _multiple source files_ (in the `Hello.jsx` + `World.jsx` case above), create a separated file to be imported by each source file to be called by each registered function (you can check `commonFuncExternal` in [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx))
+
+### 2-2. All code must be ready for multiple loading in reactive and asynchronous approaches
+Extension codes which run when the buyer enters checkout flow (`Func-A`, `Func-B`, `Func-C` above) are supposed to be **executed (called)  multiple times** in the following cases.
+1. Retrieving data with some delay (lazy loading) such as _Metafields_ (The first loading returns the empty in metafields and the extension function gets called multiple times until it retrieves the value). You can check `Extension() / appMetafield` console outputs in the demo above with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx).
+2. The used (referred or applied) fields by extension codes like _cart attributes, discount code, shipping address, etc. have been updated_. You can check `Extension() / useEffect() /` console outputs in the demo above with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx).
+3. Otherwise, the extension code is called one time only unless the buyer refresh the page or goes to another page (in three page layout). You can check `ExtensionStatic() /` console outputs with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx). 
+
+The demo above with [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) refers app metafields and applies the cart attribute and the discount code sharing the same value and updated by each other, so the extension code (the registered function named `Extension`) gets called more than 20 times in the initial page loading (most of loading are made by app metafield lazy loading), and those multiple loading are execute asynchronous and even some functions in the code like [applyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#checkoutapi-propertydetail-applydiscountcodechange)
+
+
+
+
