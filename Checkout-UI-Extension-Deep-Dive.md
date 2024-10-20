@@ -7,21 +7,150 @@ This document describes about how [Checkout UI Extensions](https://shopify.dev/d
 - [This sample app's code](../tree/main/extensions/my-checkout-ui-ext-2)
 
 ## 2. How Checkout UI Extensions work inside
-Let's have a look at the following demo that accepts discount codes in [cart attributes](https://shopify.dev/docs/storefronts/themes/architecture/templates/cart#support-cart-notes-and-attributes) to apply to checkout and change them in checkout to put back to the cart attribute, which means buyers can set discount codes in cart and checkout both. 
-This demo also renders the metafields of shop and line items used by [this demo](../wiki#provide-the-same-upsell-and-review-as-post-purchase-with-ip-address-blocking) and **outputs many console log lines until the values get retrieved, and also shows the same code as [the source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in a Web Worker instance**, which gives you a hint of understanding how Checkout UI Extensions work inside.
+### 2-1. The extension loading happens multiple times and reactively
+The following demo reads metafields and accepts discount codes in [cart attributes](https://shopify.dev/docs/storefronts/themes/architecture/templates/cart#support-cart-notes-and-attributes) and checkout input field both to share the value with each other. You may notice that a console.log for `Extension() / useSettings` at [the beginning of the extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) that is called when the extension is loaded by Shopify,  **gets output multiple times** and **output again if the buyer changes the discount code** in checkout UI. 
 
-[Demo](https://github.com/user-attachments/assets/7f6c85a9-e317-42db-9ea2-ab567eb587d7)
+Especially, **metafields need attention because their hooks don't return values in the first loadings** (you can check it with `Extension() / appMetafield` console outputs from the code which shows [useAppMetafields](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/metafields#useAppMetafields) hooks return empty values in the first some calls).
 
-The following diagram is the overview showing the relationship among extension source code, its instance, and Web Worker instances based on the behavior above.
+[Demo](https://github.com/user-attachments/assets/ca72e8c9-2781-401b-b214-2421fb43fd14)
 
-<div align="center">
-<img width="1501" alt="Checkout-UI-Extension-architecture" src="https://github.com/user-attachments/assets/d6bb42a7-568f-4993-b66a-b4610e9ebefb">
+<p align="center">Demo 1: How the extension gets loaded multiple times and reactively<p>
 
-</div>
+Also, the next demo shows the number of the console outputs differs based on the extension settings that enables / disables reading the metafields, cart attributes, and discount codes with [the extension API hooks](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis). If you read more data from the React hooks (`use***()`), the number of log outputs get increased, which means the extension loading with [the registered function = Extension()](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) **gets  called multiple times based on how many times data reference APIs are called**.
 
-_*NOTE THAT the Web Worker mapping above is just an image, the actual file mapping and assembling structure differs based on the timing and how extensions are set in the checkout editor, etc._
+[Demo](https://github.com/user-attachments/assets/ff9906b0-c76b-4a54-8d7a-a0e68dc6c45f) 
 
-### 2-1. Understanding the relation among source codes, extension targets, and Web Workers
+<p align="center">Demo 2: How the number of loading executions get increased or reduced<p>
+
+If you want to avoid unnecessary or unexpected code executions while this multiple loading, [useEffect hook in React](https://react.dev/reference/react/useEffect) is one of approach that executes the code only when the values are changed like [this](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) (the multiple loading itself cannot be prevented, tho).
+
+#### ✅Dos
+- Make your extension code [idempotent](https://en.wikipedia.org/wiki/Idempotence) like handling payment transactions
+- Empty data handling for lazy loaded (delayed) data like metafields from React hooks
+
+#### ❌Don'ts
+- Rely on how many times your code is called or expect it runs in [singleton](https://en.wikipedia.org/wiki/Singleton_pattern)
+- Expect all data is given in the initial loading
+
+### 2-2. Reading and writing the same items in a loading execution makes infinite loops
+The demo above uses [useDiscountCodes](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useDiscountCodes) and [useApplyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useApplyDiscountCodeChange) both in the initial loading which causes **infinite loop** inside because once the referred items changed, its reference API gets called as reloading of the extension code regardless of the value changed actually or not. To prevent this, [the demo code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) uses [the browser local storage API](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/storage#useStorage) to check if the value is actually changed or not, storing the results of extension APIs.
+
+_*The best practice of preventing this infinite loop is NOT using reading and writing APIs for the same items altogether (e.g. splitting them to other events like button clicks, etc.), but if you have to integrate it for your (merchant's) needs, the storage cache approach above could be an option._
+
+```mermaid
+sequenceDiagram
+    actor Buyer
+    participant Extension
+    participant Shopify
+
+Buyer-)Shopify: Enter the checkout flow with some values or input in checkout UI
+loop infinite
+  Shopify-->>Extension: Load the extension code (Extension1.Func-A, etc)
+  Extension->>Shopify: Call reference APIs to get the current value (useDiscountCodes, etc.)
+  Shopify-->>Extension: Return the current value
+  Extension->>Shopify: Call update APIs to set the given value (useApplyDiscountCodeChange, etc.)
+  Shopify-->>Extension: Return the API result
+end
+```
+
+<p align="center">Diagram 1: How the infinite loop happens<p>
+
+```mermaid
+sequenceDiagram
+    actor Buyer
+    participant Extension
+    participant Shopify
+
+Buyer-)Shopify: Enter the checkout flow with some values or input in checkout UI
+loop While the value is changed
+  critical Load the extension code only when the value gets changed
+    Shopify-->>Extension: Load the extension code (Extension1.Func-A, etc)
+    Extension->>Shopify: Call reference APIs to get the current value (useDiscountCodes, etc.)
+    Shopify-->>Extension: Return the current value
+    Extension->>Shopify: Check the cash value with Storage API (useStorage.read)
+  option if the cash value is different from the current
+    Extension->>Shopify: Call update APIs to set the given value (useApplyDiscountCodeChange, etc.)
+    Shopify-->>Extension: Return the API result
+  Extension->>Shopify: Update the cash value with Storage API (useStorage.write)
+    option if the cash value is the same as the current
+  Extension->>Extension: Do nothing
+  end
+end
+```
+
+<p align="center">Diagram 2: How to prevent the infinite loop<p>
+
+### 2-3. Most of extension code lines are executed asynchronously, not sequentially
+Most of the extension APIs are supposed to be called asynchronous (`async`) especially writing APIs like [useApplyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useApplyDiscountCodeChange), and the extension code to be registered (`function Extension()` in [the demo code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx)) is **NOT** `async` (if you change the code to `async function Extension()`, the extension produces the error in checkout), so the loading code can **NOT** use `await` for those async APIs. 
+
+If you want to use `await`, you have to wrap the code with your `async` functions as follows, but note that the wrapped function call itself is `async` in the loading.
+
+```JavaScript
+export default reactExtension("purchase.checkout.block.render", () => (
+  <Extension />
+));
+
+function Extension() { // This line cannot be `async function Extension()`.
+
+  let res = {};
+  let res2 = {};
+
+  const my_func = async () => {
+    res = await useApplyDiscountCodeChange(); // You can add `await` inside the `async` function only.
+  };
+
+  my_func(); // You cannot add `await` here, so this func is called `async`.
+
+  // res = await useApplyDiscountCodeChange(); // This code produces errors.
+
+  const my_func2 = async () => {
+    res2 = await useApplyAttributeChange();
+  };
+
+  my_func2(); // my_func2() doesn't await my_func()
+
+  console.log(`${res} ${res2}`); // In this timing, `res` and `res2` are possible to be empty.
+
+  ...
+
+}
+
+```
+
+In this case, `my_func()` and `my_func2()` get executed almost in parallel (`async`), so `useApplyAttributeChange()` doesn't await  `useApplyDiscountCodeChange()` (`sequential`). if you want to make both `sequential`, call them in a single `async` function with `await` or use the first API's callback.
+
+
+```JavaScript
+function Extension() {
+
+  let res = {};
+  let res2 = {};
+
+  const my_func = async () => {
+    res = await useApplyDiscountCodeChange();
+    res2 = await useApplyAttributeChange();
+    console.log(`${res} ${res2}`);
+  };
+
+  my_func(); 
+
+  // Or 
+
+  useApplyDiscountCodeChange().then((r1) => {
+     res = r1;
+     useApplyAttributeChange().then((r2) => {
+       res2 = r2;
+       console.log(`${res} ${res2}`);
+     });
+  });
+
+  ....  
+
+}
+
+```
+
+### 2-4. The relation among source codes, extension targets, and Web Workers
 The following diagram shows the relationship among extension, source code and extension targets. In an extension, a target can have a single source code (to be more accurate, single `function` to register) only and the source codes (functions) are assembled to a single Web Worker for the extension.
 
 ```mermaid
@@ -102,22 +231,30 @@ class tS2 static
 class tD dynamic
 
 ```
-- You can check _separated functions in separated source files_ (in the `Hello.jsx` + `World.jsx` case above) in [these extension codes](../tree/main/extensions/my-checkout-ui-ext/src) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext/shopify.extension.toml). 
-- You can check _separated functions in a single file_ (in the `Buzz.jsx` case above) in [this extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml). 
-- If you set duplicated source codes (functions) to a single target in a configuration file, `shopify app deploy` command produces an  error with a message like `Duplicate targets found: purchase.checkout.block.render Extension point targets must be unique`.
+- You can implement _separated functions in separated source files_ (`Func-A` in `Hello.jsx` + `Func-B` in `World.jsx` case above) like [these extension codes](../tree/main/extensions/my-checkout-ui-ext/src) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext/shopify.extension.toml). 
+- You can implement _separated functions in a single file_ (`Func-B` + `Func-C` in `Buzz.jsx` case above) like [this extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) with [this configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml). 
 
-#### How to create a common (shared) code among functions
-- In _a single source file_ (in the `Buzz.jsx` case above), simply create a function in it to be called by each registered function (you can check `commonFuncInFile` in [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx)).
-- Among _multiple source files_ (in the `Hello.jsx` + `World.jsx` case above), create a separated file to be imported by each source file to be called by each registered function (you can check `commonFuncExternal` in [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx))
+Note that if you set duplicated source codes (functions) to a single target in a configuration file, `shopify app deploy` command produces an error with a message like `Duplicate targets found: purchase.checkout.block.render Extension point targets must be unique`.
 
-### 2-2. All code must be ready for multiple loading in reactive and asynchronous approaches
-Extension codes which run when the buyer enters checkout flow (`Func-A`, `Func-B`, `Func-C` above) are supposed to be **executed (called)  multiple times** in the following cases.
-1. Retrieving data with some delay (lazy loading) such as _Metafields_ (The first loading returns the empty in metafields and the extension function gets called multiple times until it retrieves the value). You can check `Extension() / appMetafield` console outputs in the demo above with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx).
-2. The used (referred or applied) fields by extension codes like _cart attributes, discount code, shipping address, etc. have been updated_. You can check `Extension() / useEffect() /` console outputs in the demo above with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx).
-3. Otherwise, the extension code is called one time only unless the buyer refresh the page or goes to another page (in three page layout). You can check `ExtensionStatic() /` console outputs with [this source](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx). 
+If you want to create a common (shared) code among the extension functions, the following approaches work.
+- Among _multiple source files_ (`Hello.jsx` + `World.jsx` case above), create a separated file to be imported by each source file to be called by each registered function like [`commonFuncExternal`](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in the demo code.
+- In _a single source file_ (`Buzz.jsx` case above), simply create a function in it to be called by each registered function like [`commonFuncInFile`](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in the demo code.
 
-The demo above with [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) refers app metafields and applies the cart attribute and the discount code sharing the same value and updated by each other, so the extension code (the registered function named `Extension`) gets called more than 20 times in the initial page loading (most of loading are made by app metafield lazy loading), and those multiple loading are execute asynchronous and even some functions in the code like [applyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#checkoutapi-propertydetail-applydiscountcodechange)
+### 2-5. The difference between React (with hooks) and Vanilla JS (pure JavaScript only)
+[Shopify.dev](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/components/actions/button) supports _React_ and _Vanilla JS_ for writing Checkout UI Extensions (_React_ is recommended with more samples and easier UI reactivation, tho).
+
+This sample has two source codes of [Checkout.jsx for React](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) and [Checkout.js for Vanilla JS](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.js) which you can switch in [configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml) to check how the behaviors differ. 
+
+The following table shows the major differences between React and Vanilla JS integration.
+
+||React|Vanila JS|
+|--|--|--|
+|How to access data |**React** hooks (useXXX()) or the same way as Vanilla JS|**Subscribe** functions (api.XXX.subscribe((entry) => {})) Some data like [settings](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/settings#standardapi-propertydetail-settings) can be accessed through api.XXX.**current**|
+|Multiple loading of the extension code|**Yes** (when the data access hooks are used, especially **metafields** trigger many loadings)|**No** (the **subscribe** function's callback = (entry) => {} get called **multiple times**)|
+|Reactivate UI automatically|**Yes** (React UI components render the data automatically when the variables get changed)|**No** (React UI components rendering needs to be called again when the variables get changed)|
+|UI implementation|**Simple** (DOM syntax with JSX makes extension code simpler)|**Complex** (all DOM generation need to be root.createComponent() stack in extension code)|
 
 
-
-
+## 3. TIPS as FAQ
+### 3-1. Can I receive events when buyers change fields in checkout UI?
+- YES
