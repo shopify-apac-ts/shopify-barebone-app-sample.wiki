@@ -240,21 +240,38 @@ If you want to create a common (shared) code among the extension functions, the 
 - Among _multiple source files_ (`Hello.jsx` + `World.jsx` case above), create a separated file to be imported by each source file to be called by each registered function like [`commonFuncExternal`](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in the demo code.
 - In _a single source file_ (`Buzz.jsx` case above), simply create a function in it to be called by each registered function like [`commonFuncInFile`](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) in the demo code.
 
-### 2-5. The difference between React (with hooks) and Vanilla JS (pure JavaScript only)
-[Shopify.dev](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/components/actions/button) supports _React_ and _Vanilla JS_ for writing Checkout UI Extensions (_React_ is recommended with more samples and easier UI reactivation, tho).
+### 2-5. Web Workers of each extension are Sandboxed (isolated)
+The number of Web Workers in browsers differs on how many extension blocks are added in checkout editors. For example, if you have an extension for dynamic targets, you can add multiple blocks to some areas in checkout. In this case, **the number of generated Web Worker instances are the same as the added blocks** (i.e. if you add the two same blocks in the editor, two Web Workers run made of the same code).
 
-This sample has two source codes of [Checkout.jsx for React](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) and [Checkout.js for Vanilla JS](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.js) which you can switch in [configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml) to check how the behaviors differ. 
+<img width="1406" alt="WW_instances" src="https://github.com/user-attachments/assets/c252ccfa-6ed0-433d-ace0-e2ff33d3fe35">
+<p align="center">Extension blocks and Web Worker instances<p>
 
-The following table shows the major differences between React and Vanilla JS integration.
+This means, **if you add some blocks from the same extension, each block runs independently not affecting each other** and the number of loadings is multiplied by the same number of blocks (i.e. if you add the two same blocks in the editor, the extension code is called double in the browser).
+
+<img width="1391" alt="Ext_log_1" src="https://github.com/user-attachments/assets/cf8157a2-6793-4504-8926-ab7d51b6595e">
+<img width="1427" alt="Ext_log_2" src="https://github.com/user-attachments/assets/21c52c97-2b84-4c97-9b73-6cb4fe1951f8">
+<p align="center">Number of extension blocks multiply the number of loadings<p>
+
+[The storage API](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/storage#useStorage) used by the demo above wraps [LocalStorage APIs](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) and the actual keys of the storage are added some unique keys by Shopify which prevents key conflicts with other extension blocks.
+
+<img width="1501" alt="Storage" src="https://github.com/user-attachments/assets/8035715e-4027-49e7-abda-b824ce17a2b1">
+<p align="center">How the extension storage API stores the data in browsers<p>
+
+_*Note that the multiple blocks from the same extension run independently, but **the used key of the local storage by the same extension  is the same (shared)**, so the local caching process affects each other (or you can say that you get the benefit of sharing data among Web Workers from the same extension)._
+
+## 3. The difference between React (with hooks) and Vanilla JS (pure JavaScript only)
+[Shopify.dev](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/components/actions/button) supports _React_ and _Vanilla JS_ both for writing the UI extensions, and this sample app has two source codes of [Checkout.jsx](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) (React) and [Checkout.js](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.js) (Vanilla JS) which you can switch in [the configuration file](../tree/main/extensions/my-checkout-ui-ext-2/shopify.extension.toml) to check how the source codes and behaviors differ. 
+
+The following shows the major differences between React and Vanilla JS implementation.
 
 ||React|Vanila JS|
 |--|--|--|
-|How to access data |**React** hooks (useXXX()) or the same way as Vanilla JS|**Subscribe** functions (api.XXX.subscribe((entry) => {})) Some data like [settings](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/settings#standardapi-propertydetail-settings) can be accessed through api.XXX.**current**|
-|Multiple loading of the extension code|**Yes** (when the data access hooks are used, especially **metafields** trigger many loadings)|**No** (the **subscribe** function's callback = (entry) => {} get called **multiple times**)|
-|Reactivate UI automatically|**Yes** (React UI components render the data automatically when the variables get changed)|**No** (UI component rendering needs to be called again when the variables get changed)|
-|UI implementation|**Simple** (DOM syntax with JSX makes extension code simpler)|**Complex** (all DOM generation need to be root.createComponent() stack in extension code)|
+|How to access Shopify provided data |You can choose **React** hooks (useXXX()) or the same way as Vanilla JS👉|**Subscribe** functions (api.XXX.subscribe((entry) => {})) (some data like [settings](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/settings#standardapi-propertydetail-settings) can be accessed through api.XXX.**current** directly)|
+|Multiple loading of the extension code|**Yes** (when the data access hooks are used, especially **reading metafields** triggers many loadings)|**No** (the **only subscribe** function's callback = (entry) => {} get called **multiple times**)|
+|Reactivate UI automatically|**Yes** (React UI components render the data automatically when the referred variables get changed)|**No** (UI component rendering needs to be called again when the referred variables get changed)|
+|UI implementation|**Simple** (DOM syntax with JSX makes extension code simpler)|**Complex** (all DOM generation need to be `root.createComponent()` stacks without status handling APIs)|
 
 
-## 3. TIPS as FAQ
-### 3-1. Can I receive events when buyers change fields in checkout UI?
-- YES
+## 4. FAQ
+1. _Can I receive events when buyers change fields in checkout UI? (e.g. when the buyer changes their shipping address)_
+   **Yes:** As described in the infinite loop section, if the referred field in the code changes, Shopify calls the extension code or API subscribe again, so just use `React hooks = useXXX() or api.XXX.subscribe((entry) => {})` can detect the data change. Note that events NOT  involving data change like `Pay now` button click, or unsupported fields by React hooks or API subscribe can NOT be received. 
