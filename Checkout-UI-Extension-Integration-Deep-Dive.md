@@ -1,4 +1,4 @@
-This document describes about how [Checkout UI Extensions](https://shopify.dev/docs/api/checkout-ui-extensions) get loaded and work in browsers as [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API), which helps you to integrate them effectively and avoid pitfalls of unexpected issues.
+This document describes about how [Checkout UI Extensions](https://shopify.dev/docs/api/checkout-ui-extensions) work in browsers as [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API), which helps you to integrate them effectively and avoid pitfalls or unexpected issues.
 
 ## 1. Useful resources
 - [Shopify developer site resources](https://shopify.dev/docs/api/checkout-ui-extensions#resources)
@@ -6,23 +6,23 @@ This document describes about how [Checkout UI Extensions](https://shopify.dev/d
 - [Worker in Web Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Worker) (postMessage() is used by Remote UI above)
 - [This sample app's code](../tree/main/extensions/my-checkout-ui-ext-2)
 
-## 2. How Checkout UI Extensions work inside
+## 2. How Checkout UI Extensions work
 ### 2-1. The extension loading happens multiple times and reactively
-The following demo reads metafields and accepts discount codes in [cart attributes](https://shopify.dev/docs/storefronts/themes/architecture/templates/cart#support-cart-notes-and-attributes) and checkout input field both to share the value with each other. You may notice that a console.log for `Extension() / useSettings` at [the beginning of the extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) that is called when the extension is loaded by Shopify,  **gets output multiple times** and **output again if the buyer changes the discount code** in checkout UI. 
+The following demo reads metafields and accepts discount codes in [cart attributes](https://shopify.dev/docs/storefronts/themes/architecture/templates/cart#support-cart-notes-and-attributes) and checkout UI both to share the value with each other. You may notice that a console.log for `Extension() / useSettings` at [the beginning of the extension code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) **gets output multiple times** and **output again if the buyer changes the discount code** in the checkout UI. 
 
-Especially, **metafields need attention because their hooks don't return values in the first loadings** (you can check it with `Extension() / appMetafield` console outputs from the code which shows [useAppMetafields](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/metafields#useAppMetafields) hooks return empty values in the first some calls).
+Especially, **metafields need attention because their reference API (React hook) doesn't return values in the first loadings** (you can check it with `Extension() / appMetafield` console outputs from the code which shows [useAppMetafields](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/metafields#useAppMetafields) hooks return empty values in the first some calls).
 
 [Demo](https://github.com/user-attachments/assets/ca72e8c9-2781-401b-b214-2421fb43fd14)
 
 <p align="center">Demo 1: How the extension gets loaded multiple times and reactively<p>
 
-Also, the next demo shows the number of the console outputs differs based on the extension settings that enables / disables reading the metafields, cart attributes, and discount codes with [the extension API hooks](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis). If you read more data from the React hooks (`use***()`), the number of log outputs get increased, which means the extension loading with [the registered function = Extension()](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) **gets  called multiple times based on how many times data reference APIs are called**.
+Also, the next demo shows the number of the console outputs differs based on the extension settings that enables / disables reading the metafields, cart attributes, and discount codes with [the extension API hooks](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis). If you read more data from the React hooks (`use***()`), the number of log outputs get increased, which means the extension loading code ([the registered function = Extension()](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx)) **gets  called multiple times based on how many times data reference APIs are called**.
 
 [Demo](https://github.com/user-attachments/assets/ff9906b0-c76b-4a54-8d7a-a0e68dc6c45f) 
 
 <p align="center">Demo 2: How the number of loading executions get increased or reduced<p>
 
-If you want to avoid unnecessary or unexpected code executions while this multiple loading, [useEffect hook in React](https://react.dev/reference/react/useEffect) is one of approach that executes the code only when the values are changed like [this](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) (the multiple loading itself cannot be prevented, tho).
+If you want to avoid unnecessary or unexpected code executions, [useEffect hook](https://react.dev/reference/react/useEffect) is one of approach that executes the code only when the values are changed like [this code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx).
 
 #### ✅Dos
 - Make your extension code [idempotent](https://en.wikipedia.org/wiki/Idempotence) like handling payment transactions
@@ -33,7 +33,7 @@ If you want to avoid unnecessary or unexpected code executions while this multip
 - Expect all data is given in the initial loading
 
 ### 2-2. Reading and writing the same items in a loading execution makes infinite loops
-The demo above uses [useDiscountCodes](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useDiscountCodes) and [useApplyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useApplyDiscountCodeChange) both in the initial loading which causes **infinite loop** inside because once the referred items changed, its reference API gets called as reloading of the extension code regardless of the value changed actually or not. To prevent this, [the demo code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) uses [the browser local storage API](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/storage#useStorage) to check if the value is actually changed or not, storing the results of extension APIs.
+The demo above uses [useDiscountCodes](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useDiscountCodes) and [useApplyDiscountCodeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/discounts#useApplyDiscountCodeChange) both in the initial loading which causes **infinite loop** inside because once the referred items changed, its reference API gets called as reloading regardless of the value changed actually or not. To prevent this, [the demo code](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx) uses [the browser local storage API](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/storage#useStorage) to check if the value is actually changed or not, storing the results of extension APIs.
 
 _*The best practice of preventing this infinite loop is NOT using reading and writing APIs for the same items altogether (e.g. splitting them to other events like button clicks, etc.), but if you have to integrate it for your (merchant's) needs, the storage cache approach above could be an option._
 
@@ -151,7 +151,7 @@ function Extension() {
 ```
 
 ### 2-4. The relation among source codes, extension targets, and Web Workers
-The following diagram shows the relationship among extension, source code and extension targets. In an extension, a target can have a single source code (to be more accurate, single `function` to register) only and the source codes (functions) are assembled to a single Web Worker for the extension.
+The following diagram shows the relationship among extensions, source codes and extension targets. In an extension, a target can have a single source code (to be more accurate, single `function` to register) only and the source codes (functions) are assembled to a single Web Worker for the extension.
 
 ```mermaid
 ---
@@ -250,7 +250,7 @@ This means, **if you add some blocks from the same extension, each block runs in
 
 <img width="1391" alt="Ext_log_1" src="https://github.com/user-attachments/assets/cf8157a2-6793-4504-8926-ab7d51b6595e">
 <img width="1427" alt="Ext_log_2" src="https://github.com/user-attachments/assets/21c52c97-2b84-4c97-9b73-6cb4fe1951f8">
-<p align="center">Number of extension blocks multiply the number of loadings<p>
+<p align="center">Number of extension blocks multiplies the number of loadings<p>
 
 [The storage API](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/storage#useStorage) used by the demo above wraps [LocalStorage APIs](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) and the actual keys of the storage are added some unique keys by Shopify which prevents key conflicts with other extension blocks.
 
@@ -274,7 +274,7 @@ The following shows the major differences between React and Vanilla JS implement
 
 ## 4. FAQ
 1. _Can I receive events when buyers change fields in checkout UI? (e.g. when the buyer changes their shipping address)_
-   **Yes:** As described in the infinite loop section, if the referred field in the code changes, Shopify calls the extension code or API subscribe again, so just use `React hooks = useXXX() or api.XXX.subscribe((entry) => {})` can detect the data change. Note that events NOT  involving data change like `Pay now` button click, or unsupported fields by React hooks or API subscribe can NOT be received (in this case, [Web Pixels](https://shopify.dev/docs/api/web-pixels-api#app-web-pixels) events might work but those events can be received only, can NOT be used for impacting checkout like blocking or changing data, etc., just for sending data to other places only). 
+   **Yes:** As described in the infinite loop section, if the field referred by the code changes, Shopify calls the extension code (function) or API subscribe again, so just use `React hooks = useXXX() or api.XXX.subscribe((entry) => {})` can detect the data change. Note that events NOT  involving data change like `Pay now` button click, or unsupported fields by React hooks or API subscribe can NOT be received (in this case, [Web Pixels](https://shopify.dev/docs/api/web-pixels-api#app-web-pixels) events might work but those events can be received only, can NOT be used for impacting checkout like blocking or changing data, etc., just for sending data to other places only). 
 
 ## 5. Disclaimer
 _This document is NOT an official tutorial or specification from Shopify, just use for helping you to implement Shopify Checkout UI Extension effectively and fit more use cases. The information described here is possible to be changed by Shopify future updates._
