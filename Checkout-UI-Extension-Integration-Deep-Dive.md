@@ -150,6 +150,64 @@ function Extension() {
 
 ```
 
+#### ✅How to call multiple costly APIs asynchronous safely (without errors)
+When you call those `async` APIs multiple times at once (e.g. you call [applyCartLinesChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/cart-lines#checkoutapi-propertydetail-applycartlineschange) with [useApplyAttributeChange](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/attributes#useApplyAttributeChange) for an array of products in a loop, etc.), sometimes this produces an error because those data writing APIs are _costly_.
+
+```JavaScript
+const applyCartLinesChange = useApplyCartLinesChange();
+const applyAttributeChange = useApplyAttributeChange();
+
+const product_ids = [1001,2002,3003,4004,....];  // Product IDs to add to the current line items and set to the cart attributes
+
+product_ids.map((id) => {
+  applyCartLinesChange({ // This happens async and you can NOT add `await` because each block of `map` and other loops are NOT async. 
+    type: "addCartLine",
+    merchandiseId: id,
+    quantity: 1,
+  }).then((r1) => {
+    applyAttributeChange({ // This happens async.
+      type: 'updateAttribute',
+      key: 'last_added_product_id',
+      value: `${id}`
+    }).then((r2) => {
+      console.log(`r2: ${JSON.stringify(r2)}`);
+    });     
+  });
+}); // Within this loop, sometimes an error happens due to the overload of heavy API async calls
+
+```
+
+In this case, you can use [recursive function](https://en.wikipedia.org/wiki/Recursion_(computer_science)) approach which stack each call sequentially as [`addProducts` function in this code](https://github.com/benzookapi/shopify-barebone-app-sample/blob/main/extensions/my-checkout-ui-ext/src/Upsell.jsx) does. 
+
+```JavaScript
+const applyCartLinesChange = useApplyCartLinesChange();
+const applyAttributeChange = useApplyAttributeChange();
+
+const product_ids = [1001,2002,3003,4004,....];  // Product IDs to add to the current line items and set to the cart attributes
+
+const addProducts = (i) => { // Define a recursive function to accept the index of the array above.
+  applyCartLinesChange({ // This happens async.
+    type: "addCartLine",
+    merchandiseId: product_ids[i], // Get the id with the given index from the array.
+    quantity: 1,
+  }).then((r1) => {
+    applyAttributeChange({ // This happens async.
+      type: 'updateAttribute',
+      key: 'last_added_product_id',
+      value: `${product_ids[i]}`
+    }).then((r2) => {
+      console.log(`r2: ${JSON.stringify(r2)}`);
+      // If the index is in the middle of array, call the next index `recursively`.
+      if (i + 1 < product_ids.length) return addProducts(i + 1); 
+    });     
+  });
+};
+
+addProducts(0); // Starts with the first id (index 0) of the array.
+
+
+```
+
 ### 2-4. The relation among source codes, extension targets, and Web Workers
 The following diagram shows the relationship among extensions, source codes and extension targets. In an extension, a target can have a single source code (to be more accurate, single `function` to register) only and the source codes (functions) are assembled to a single Web Worker for the extension.
 
