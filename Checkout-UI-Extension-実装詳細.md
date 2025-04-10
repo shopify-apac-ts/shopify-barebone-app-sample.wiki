@@ -25,7 +25,7 @@
 不要なコードの実行や予期しないコードの実行を避けたい場合、[useEffect フック](https://react.dev/reference/react/useEffect) を使用して値が変更されたときにのみコードを実行する方法が有効です。[こちらのコード](../tree/main/extensions/my-checkout-ui-ext-2/src/Checkout.jsx)のように実装できます。
 
 #### ✅ 推奨すること
-- 支払い取引の処理のように、拡張機能のコードを[idempotent](https://ja.wikipedia.org/wiki/%E5%90%8C%E6%96%AD%E6%80%A7)にする
+- 支払い取引の処理のように、拡張機能のコードを[idempotent](https://ja.wikipedia.org/wiki/%E5%86%AA%E7%AD%89)にする
 - メタフィールドのような遅延ロード（遅延データ）の空データの取り扱い
 
 #### ❌ 推奨しないこと
