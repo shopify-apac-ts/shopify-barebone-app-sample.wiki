@@ -134,10 +134,10 @@
 
 # [Storefront API](https://shopify.dev/docs/custom-storefronts/building-with-the-storefront-api/)
 
-## Checkout creation with a public token in a plain HTML page
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/286877567-9cd61150-fa2c-4ada-9b5a-5b3fc3028e42.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083218Z&X-Amz-Expires=300&X-Amz-Signature=a890310d2d95a09a807a1520bba35f881baf9b98f8c8aa31e9434a31e7c7f0d0&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/api/storefront/unstable/mutations/checkoutCreate)
-- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+checkoutCreate&type=code)
+## Cart creation with a public token in a plain HTML page
+[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/286912222-c8b84cf7-4c61-42f2-a8c7-70ab82608e05.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083604Z&X-Amz-Expires=300&X-Amz-Signature=d5e1cdf9c4c4fa0487d5826ca9019fb5904d46bcdd80ab75344c54ec387aaad8&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+- [Dev. doc](https://shopify.dev/docs/api/storefront/unstable/mutations/cartCreate)
+- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+cartCreate&type=code)
 
 ## How the public token is used at the client side
 [Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/286881568-cb2e9ea1-1d5b-49f4-95ca-d79a8a041597.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083237Z&X-Amz-Expires=300&X-Amz-Signature=f4eff538e0c919186bcc76f2feb4998037d81cd1f08de45bfc714f17af86f694&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
@@ -160,13 +160,5 @@
 ### TIPS
 - Checkout context depends on `BuyerIdentity`, so even if you create a checkout with a country locale (e.g. `US`), if the logged in customer has another country address (e.g. `JP`), the checkout context gets override with the customer's buyer identity.
 
-## Cart creation with a public token in a plain HTML page
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/286912222-c8b84cf7-4c61-42f2-a8c7-70ab82608e05.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083604Z&X-Amz-Expires=300&X-Amz-Signature=d5e1cdf9c4c4fa0487d5826ca9019fb5904d46bcdd80ab75344c54ec387aaad8&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/api/storefront/unstable/mutations/cartCreate)
-- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+cartCreate&type=code)
 
-
-### TIPS
-- **Checkout initiation flow** and **Cart initiation flow** cannot be merged so you have to decide which flow you use for your storefront. If you don't need cart function or already have your own cart integration, checkout flow might be better with more `flexible shipping address preset` for login or guest buyers. If you need cart or want to use Shopify cart, cart flow might be better with some `estimation data like tax and shipping cost`.
-- **Checkout data** cannot be retrieved with ID by another app (e.g. [Storefront API GraphiQL explorer](https://shopify.dev/docs/custom-storefronts/building-with-the-storefront-api/api-exploration/graphiql-storefront-api)), and its checkout URL is supposed to be `secret`. **Cart data** can be retrieved with ID by another app, and its checkout URL is supposed to be `shared` like online store and POS merging. 
 
