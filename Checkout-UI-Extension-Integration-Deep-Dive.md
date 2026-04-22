@@ -67,12 +67,12 @@ loop While the value is changed
     Shopify-->>Extension: Load the extension code (Extension(), etc)
     Extension->>Shopify: Call reference APIs to get the current value (useDiscountCodes, etc.)
     Shopify-->>Extension: Return the current value
-    Extension->>Shopify: Check the cash value with Storage API (useStorage.read)
-  option if the cash value is different from the current
+    Extension->>Shopify: Check the cache value with Storage API (useStorage.read)
+  option if the cache value is different from the current
     Extension->>Shopify: Call update APIs to set the given value (useApplyDiscountCodeChange, etc.)
     Shopify-->>Extension: Return the API result
-  Extension->>Shopify: Update the cash value with Storage API (useStorage.write)
-    option if the cash value is the same as the current
+  Extension->>Shopify: Update the cache value with Storage API (useStorage.write)
+    option if the cache value is the same as the current
   Extension->>Extension: Do nothing
   end
 end
