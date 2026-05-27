@@ -1,6 +1,3 @@
-# TIP: Multiple Shipping Addresses on Shopify
-
-Created: 2026-05  
 Target: Shopify Partners / Merchant Store Builders
 
 Shopify's standard checkout is designed around `1 order = 1 delivery address`. For gifts, get-well gifts, B2B bulk purchases, or other cases where one buyer wants to ship items to multiple addresses, there is no single official Shopify feature that satisfies every requirement. The practical options are workarounds with different trade-offs.
