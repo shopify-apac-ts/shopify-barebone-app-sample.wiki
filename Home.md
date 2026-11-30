@@ -31,10 +31,12 @@
 # [Theme App Extension](https://shopify.dev/docs/apps/online-store/theme-app-extensions)
 
 ## Theme editor and storefront working with App proxies
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263051579-835b29fe-80ac-459e-ba01-b12d9afacac9.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082621Z&X-Amz-Expires=300&X-Amz-Signature=f8b0b4060071308db91405c4b0d771438293f06368de2cec5f11ccbbd8a97663&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/apps/online-store/app-proxies)
-- [Get the code](../blob/main/extensions/my-theme-app-ext/blocks/app-embed-block.liquid)
-- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+/appproxy&type=code)
+
+
+https://github.com/user-attachments/assets/046b2281-066c-4748-a1d6-7644a05a55ff
+
+
+- [Storefront and app proxy](../blob/main/docs/03-themeapp.md#storefront-sequence)
 
 ## Line item properties, and Cart notes and attributes insertion without touching the original theme Liquid
 [Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/259701182-f1fb93b5-34da-4440-b10a-fe8ad28d6c68.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082751Z&X-Amz-Expires=300&X-Amz-Signature=dc6886238f3adda59d417d996338b622063e74809c556743096ba3102c0d4152&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
