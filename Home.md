@@ -1,3 +1,11 @@
+# [OAuth Flow](https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps)
+
+## App install flow to get Admin API access token and store in app DB
+
+https://github.com/user-attachments/assets/4839ac28-e038-4304-a301-a9002b522f75
+
+- [Check details](../blob/main/docs/00-ARCHITECTURE.md#first-embedded-access-and-oauth)
+
 # [Session Token (ID Token)](https://shopify.dev/docs/apps/auth/oauth/session-tokens)
 
 ## Basic usage of Session Token (ID Token)
