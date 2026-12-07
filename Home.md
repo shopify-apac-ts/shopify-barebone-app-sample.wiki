@@ -2,7 +2,7 @@
 
 ## App install flow to get Admin API access token and store in app DB
 
-https://github.com/user-attachments/assets/4839ac28-e038-4304-a301-a9002b522f75
+https://github.com/user-attachments/assets/b256860e-f2e0-43e2-a99c-20a0d75cf7d7
 
 - [Check details](../blob/main/docs/00-ARCHITECTURE.md#first-embedded-access-and-oauth)
 
