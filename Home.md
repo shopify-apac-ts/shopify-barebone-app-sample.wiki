@@ -19,16 +19,11 @@ https://github.com/user-attachments/assets/ec04fd90-2259-440b-911d-26fbea0bb0c9
 - [Dev. doc](https://openid.net/specs/openid-connect-core-1_0.html#IDToken%5C)
 - [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample%20mocklogin&type=code)
 
-## Non embedded apps cannot use App Bridge or Session Token, so should render the external page with your own JWT
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/266449380-46009354-310e-4adf-b61f-4dc377ba6741.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20231201%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20231201T052734Z&X-Amz-Expires=300&X-Amz-Signature=6922a50b87d2e2952cbf165adec4721b361d0943eb1d807bacfff7cc36705e09&X-Amz-SignedHeaders=host&actor_id=899580&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/apps/store/security/iframe-protection#apps-that-arent-embedded)
-- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample%20mocklogin&type=code)
-### How to link a Shopify shop to an user of your external service
-1. In the login page, you should send the JWT with the shop name during the login process (your own JWT should be **encoded with the app secret** as Session Token does which prevents from fraud token insertion by others).
-2. If the user login successfully or the user is already logged-in, store the shop name in your database with the logged-in user ID.
-3. At the next time that the user is already logged-in or log in again, your service already has (know) the record of the ID and shop, and the user no longer needs to go to the Shopify app page.
-4. For publishing your app, this approach to limit the connecting point of your service and Shopify shops to the initial process of install is mandatory (see [the guideline](https://shopify.dev/docs/apps/store/requirements#2-installation-and-setup)).
-5. Note that if your app is non embedded one, you can't get [Built for Shopify](https://shopify.dev/docs/apps/store/built-for-shopify/criteria) badge.
+## Non-embedded Service Connector
+
+https://github.com/user-attachments/assets/15eb7c0a-0acb-46dd-a9a4-17387d07754a
+
+- [Get details](../blob/main/docs/00-ARCHITECTURE.md#non-embedded-service-connector)
 
 # [Admin Link](https://shopify.dev/docs/apps/admin/admin-links/getting-started)
 
