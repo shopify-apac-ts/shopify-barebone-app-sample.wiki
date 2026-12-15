@@ -54,8 +54,7 @@ https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
 
 ## Shipping rate filtering by input zip code
 https://github.com/user-attachments/assets/72379884-9ca3-4efd-9208-384b973d4a54
-- [Dev. doc](https://shopify.dev/docs/api/functions/reference/delivery-customization/graphql)
-- [Get the code](../blob/main/extensions/my-function-shipping-ext)
+- [Get details](../blob/main/docs/05-functionshipping.md)
 
 # [Function for Payment](https://shopify.dev/docs/api/functions/reference/payment-customization)
 
