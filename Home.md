@@ -53,7 +53,7 @@ https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
 # [Function for Shipping](https://shopify.dev/docs/api/functions/reference/delivery-customization)
 
 ## Shipping rate filtering by input zip code
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263055686-308e5f95-3b64-4d62-8622-7f9d84645cf8.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082832Z&X-Amz-Expires=300&X-Amz-Signature=a17a1daa5495db1f55b18ef1507d8fb4b6517064142946991614a0a1376372b3&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+https://github.com/user-attachments/assets/72379884-9ca3-4efd-9208-384b973d4a54
 - [Dev. doc](https://shopify.dev/docs/api/functions/reference/delivery-customization/graphql)
 - [Get the code](../blob/main/extensions/my-function-shipping-ext)
 
