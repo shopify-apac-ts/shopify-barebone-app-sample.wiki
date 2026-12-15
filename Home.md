@@ -46,7 +46,9 @@ https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
 # [Function for Discount](https://shopify.dev/docs/api/functions/reference/order-discounts)
 
 ## Automatic discount working with customer metafields
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263054137-cf6f9437-6dfa-4e43-a310-3dcbac7f1bc4.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082812Z&X-Amz-Expires=300&X-Amz-Signature=f1c936a3a7159a75ac98e9a640b9c58d5821444e595fd6ff19b89e009e4ab2e4&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+
+https://github.com/user-attachments/assets/a4287cf7-4404-4e0d-8de0-3ed56c83d515
+
 - [Dev. doc](https://shopify.dev/docs/api/functions/reference/order-discounts/graphql)
 - [Get the code](../blob/main/extensions/my-function-discount-ext)
 
