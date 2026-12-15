@@ -59,9 +59,8 @@ https://github.com/user-attachments/assets/72379884-9ca3-4efd-9208-384b973d4a54
 # [Function for Payment](https://shopify.dev/docs/api/functions/reference/payment-customization)
 
 ## Payment method filtering by selected shipping rate
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263056303-74995663-a9e1-4b45-b1e7-34fef134e36f.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082848Z&X-Amz-Expires=300&X-Amz-Signature=13567df73e9f7c87cf4b41c9ef39f91db15a5b2eff8a563707c58bd71652e81a&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/api/functions/reference/payment-customization/graphql)
-- [Get the code](../blob/main/extensions/my-function-payment-ext)
+https://github.com/user-attachments/assets/ffcb0c70-0e23-41f1-8373-3c59025da0f0
+- [Get details](../blob/main/docs/06-functionpayment.md)
 
 # [Web Pixels](https://shopify.dev/docs/apps/marketing/pixels)
 
