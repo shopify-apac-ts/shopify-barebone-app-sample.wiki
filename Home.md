@@ -49,8 +49,7 @@ https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
 
 https://github.com/user-attachments/assets/a4287cf7-4404-4e0d-8de0-3ed56c83d515
 
-- [Dev. doc](https://shopify.dev/docs/api/functions/reference/order-discounts/graphql)
-- [Get the code](../blob/main/extensions/my-function-discount-ext)
+- [Check details](../blob/main/docs/04-functiondiscount.md)
 
 # [Function for Shipping](https://shopify.dev/docs/api/functions/reference/delivery-customization)
 
