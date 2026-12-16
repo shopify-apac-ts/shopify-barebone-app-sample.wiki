@@ -14,11 +14,15 @@ Follow the app’s first installation from the Dev Dashboard to Shopify Admin. O
 
 https://github.com/user-attachments/assets/ec04fd90-2259-440b-911d-26fbea0bb0c9
 
+Find the shop in the decoded session token’s `dest` field. Then watch the app check the separate Admin API access token it saved during OAuth.
+
 - [Check details](../blob/main/docs/01-sessiontoken.md)
 
 ## Non-embedded Service Connector
 
 https://github.com/user-attachments/assets/15eb7c0a-0acb-46dd-a9a4-17387d07754a
+
+See how the app opens outside Shopify Admin when embedding is turned off. The external login page identifies the shop before anyone signs in.
 
 - [Get details](../blob/main/docs/00-ARCHITECTURE.md#non-embedded-service-connector)
 
@@ -28,20 +32,26 @@ https://github.com/user-attachments/assets/15eb7c0a-0acb-46dd-a9a4-17387d07754a
 
 https://github.com/user-attachments/assets/d1ce4426-c588-4b60-a412-004b66a26849
 
+Choose the app from a product’s **More actions** menu. Match the product ID and title to the GraphQL response, then see what happens when you open the page directly.
+
 - [Get details](../blob/main/docs/02-adminlink.md)
 
 # [Theme App Extension](https://shopify.dev/docs/apps/online-store/theme-app-extensions)
 
 ## Theme editor and storefront working with App proxies
 
-
 https://github.com/user-attachments/assets/054e0b3d-710e-4c91-8f0e-59e9eb43f553
 
+Follow the two app proxy links in the storefront block. Match the test cookie value in the URL to the JSON response, then see Liquid display the signed-in customer’s email.
 
 - [Storefront and app proxy](../blob/main/docs/03-themeapp.md#storefront-sequence)
 
 ## Line item properties, and Cart notes and attributes insertion without touching the original theme Liquid
+
 https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
+
+Look for the line item property under the product at checkout. In the order details, find the cart note under **Notes** and the cart attribute under **Additional details**.
+
 - [Dev. doc](https://shopify.dev/docs/themes/architecture/templates/product#line-item-properties)
 - [Get the code](../blob/main/extensions/my-theme-app-ext/blocks/app-block.liquid)
 
@@ -51,18 +61,28 @@ https://github.com/user-attachments/assets/42aaec2c-1d5e-4782-9bdb-fb07ec306d0c
 
 https://github.com/user-attachments/assets/a4287cf7-4404-4e0d-8de0-3ed56c83d515
 
+Find the 20% discount rate in a customer metafield. Enter the same customer’s email at checkout and watch the discount apply automatically.
+
 - [Check details](../blob/main/docs/04-functiondiscount.md)
 
 # [Function for Shipping](https://shopify.dev/docs/api/functions/reference/delivery-customization)
 
 ## Shipping rate filtering by input zip code
+
 https://github.com/user-attachments/assets/72379884-9ca3-4efd-9208-384b973d4a54
+
+Change just the last digit of the postal code at checkout, from 100-0002 to 100-0001. Only Standard shipping remains available.
+
 - [Get details](../blob/main/docs/05-functionshipping.md)
 
 # [Function for Payment](https://shopify.dev/docs/api/functions/reference/payment-customization)
 
 ## Payment method filtering by selected shipping rate
+
 https://github.com/user-attachments/assets/ffcb0c70-0e23-41f1-8373-3c59025da0f0
+
+Compare payment methods at the same checkout. Express shipping offers five options, but switching to Standard leaves only Cash on Delivery.
+
 - [Get details](../blob/main/docs/06-functionpayment.md)
 
 # [Web Pixels](https://shopify.dev/docs/apps/marketing/pixels)
@@ -170,5 +190,7 @@ https://github.com/user-attachments/assets/ffcb0c70-0e23-41f1-8373-3c59025da0f0
 ## Shopify Web Pixel
 
 https://github.com/user-attachments/assets/6547c302-cd42-491e-b3ac-d35c3f7c7216
+
+Replay a Web Pixel test against an approved result. Watch the test catch a quantity of one instead of two, then pass again after the fix.
 
 - [Get details](../blob/main/docs/17-maintenance.md)
