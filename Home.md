@@ -4,7 +4,13 @@
 
 https://github.com/user-attachments/assets/b256860e-f2e0-43e2-a99c-20a0d75cf7d7
 
-Follow the app’s first installation from the Dev Dashboard to Shopify Admin. On the OAuth consent screen, notice which data the app can view and which it can edit.
+**Demo scenario**
+
+1. In the Shopify Dev Dashboard, open **Apps** and search for `MyBasicApp1_Custom3`.
+2. Open the three-dot menu at the end of the app row and select **Install app**.
+3. In the store picker, select `myteststore20230808`, where the app is not yet installed.
+4. On the **Install app** screen in Shopify Admin, review the requested permissions and click **Install** to approve access.
+5. Wait for Shopify Admin to open the app. End the demo with **Welcome to my barebone app** and the list of demos visible.
 
 - [Check details](../blob/main/docs/00-ARCHITECTURE.md#first-embedded-access-and-oauth)
 
