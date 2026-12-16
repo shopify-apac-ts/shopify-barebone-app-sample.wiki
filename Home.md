@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/d1ce4426-c588-4b60-a412-004b66a26849
 ## Theme editor and storefront working with App proxies
 
 
-https://github.com/user-attachments/assets/459e9a45-4236-4a4c-b35c-186914a2b813
+https://github.com/user-attachments/assets/054e0b3d-710e-4c91-8f0e-59e9eb43f553
 
 
 - [Storefront and app proxy](../blob/main/docs/03-themeapp.md#storefront-sequence)
