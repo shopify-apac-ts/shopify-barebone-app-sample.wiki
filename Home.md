@@ -2,7 +2,7 @@
 
 ## App install flow to get Admin API access token and store in app DB
 
-https://github.com/user-attachments/assets/b256860e-f2e0-43e2-a99c-20a0d75cf7d7
+https://github.com/user-attachments/assets/b61a2a3e-84ee-4025-8905-a63a93d1505b
 
 Follow the app’s first installation from the Dev Dashboard to Shopify Admin. On the OAuth consent screen, notice which data the app can view and which it can edit.
 
