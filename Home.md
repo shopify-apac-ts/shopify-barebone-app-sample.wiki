@@ -12,7 +12,7 @@ Follow the app’s first installation from the Dev Dashboard to Shopify Admin. O
 
 ## Basic usage of Session Token (ID Token)
 
-https://github.com/user-attachments/assets/ec04fd90-2259-440b-911d-26fbea0bb0c9
+https://github.com/user-attachments/assets/d9a1bd99-94c1-4aea-a7d4-55fda0f430d2
 
 Find the shop in the decoded session token’s `dest` field. Then watch the app check the separate Admin API access token it saved during OAuth.
 
