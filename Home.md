@@ -88,7 +88,9 @@ Compare payment methods at the same checkout. Express shipping offers five optio
 # [Web Pixels](https://shopify.dev/docs/apps/marketing/pixels)
 
 ## Sending checkout events to GA4 through their API
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/345585797-d7c18ab7-e834-43d0-8c2f-31227ffea098.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082906Z&X-Amz-Expires=300&X-Amz-Signature=630ede132cfce28d5c7cc7f4b50a2536c78b515877eed0cd3d425778f398b4ed&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+
+https://github.com/user-attachments/assets/b597a4bd-d601-4fbf-8d60-96885665a64b
+
 - [Dev. doc](https://shopify.dev/docs/api/pixels/customer-events)
 - [Get the code](../blob/main/extensions/my-web-pixel-ext)
 
