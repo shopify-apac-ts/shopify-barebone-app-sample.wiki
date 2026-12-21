@@ -30,7 +30,7 @@ See how the app opens outside Shopify Admin when embedding is turned off. The ex
 
 ## External page protection and link to selected data
 
-https://github.com/user-attachments/assets/d1ce4426-c588-4b60-a412-004b66a26849
+https://github.com/user-attachments/assets/6cbd50e9-40b5-4d7d-9f40-ef6579e34000
 
 Choose the app from a product’s **More actions** menu. Match the product ID and title to the GraphQL response, then see what happens when you open the page directly.
 
