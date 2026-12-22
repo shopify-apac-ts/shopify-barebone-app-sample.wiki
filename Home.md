@@ -114,8 +114,7 @@ https://github.com/user-attachments/assets/62f3227b-2cfa-4b00-8c3f-b111db701e19
 
 This checkout UI extension reuses the upsell and review features from the [Post-purchase demo](#post-purchase) so buyers can add an item and leave a rating before payment. In Shopify Admin, find the added item in the order details and the rating in a customer metafield.
 
-- [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/checkoutapi)
-- [Get the code](../blob/main/extensions/my-checkout-ui-ext)
+- [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Clone a checkout from upsell using Storefront API and set an blacklisted IP address
 
@@ -123,8 +122,7 @@ https://github.com/user-attachments/assets/76b57d21-2282-4b3a-9bf1-d52f6d907509
 
 See how the Storefront API creates a separate checkout for the suggested item and fills in the delivery address. Then watch the original checkout display a warning after the merchant blocks the buyer’s IP address.
 
-- [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access)
-- [Get the code](../blob/main/extensions/my-checkout-ui-ext)
+- [Get details](../blob/main/docs/10-checkoutui.md)
 
 <a name="show-the-current-line-items-in-smart-phone-only-for-the-collapsed-order-summary"></a>
 
@@ -134,18 +132,15 @@ https://github.com/user-attachments/assets/d7e081d1-4193-4ae2-a346-251a36f0ef58
 
 When the order summary is collapsed, **Your current cart** still shows the product name, quantity, price, and total at the top of checkout. Expand the summary to see how shipping contributes to the total.
 
-- [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/components/utilities/stylehelper)
-- [Get the code](../blob/main/extensions/my-checkout-ui-ext)
+- [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Block the checkout with "COMING SOON!" message and clear the cart if a larger quantity is given than allowed one
 [Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/250228238-0936efde-b81a-44ef-876c-834271e62a02.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083057Z&X-Amz-Expires=300&X-Amz-Signature=0adb3f9e175f8f0290503f7ef75319182f78cff6482c7ed6d184caed9d20ef5b&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/checkoutapi#properties-propertydetail-applycartlineschange)
-- [Get the code](../blob/main/extensions/my-checkout-ui-ext)
+- [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Set cart attributes in checkout in combination with Liquid and JavaScript in theme
 [Demo](https://github.com/user-attachments/assets/25527156-93e2-4441-baee-bf020eb36e5b)
-- [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/attributes)
-- [Get the code](https://github.com/search?q=repo%3Ashopify-apac-ts%2Fshopify-barebone-app-sample+barebone_cart_attribute&type=code)
+- [Get details](../blob/main/docs/10-checkoutui.md)
 
 ### TIPS
 - ***Note that browser back doesn't work from checkout to cart page because it cashes the previous value and not Shopify's issue.**
