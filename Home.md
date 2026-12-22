@@ -118,7 +118,11 @@ This checkout UI extension reuses the upsell and review features from the [Post-
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
 ## Clone a checkout from upsell using Storefront API and set an blacklisted IP address
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263060226-b0a8a962-7919-4e72-b8ef-8f8635f908f2.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083002Z&X-Amz-Expires=300&X-Amz-Signature=f1d3508922a75055872723b47433d603fbf933fb2e608767042b0276f69cf9cd&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+
+https://github.com/user-attachments/assets/76b57d21-2282-4b3a-9bf1-d52f6d907509
+
+See how the Storefront API creates a separate checkout for the suggested item and fills in the delivery address. Then watch the original checkout display a warning after the merchant blocks the buyer’s IP address.
+
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access)
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
