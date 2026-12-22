@@ -126,8 +126,14 @@ See how the Storefront API creates a separate checkout for the suggested item an
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access)
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
-## Show the current line items in smart phone only for the collapsed order summary
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263060485-d28f7b01-d4df-49ed-b347-064f7af8cca8.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083039Z&X-Amz-Expires=300&X-Amz-Signature=5f8f7a10ccd841e6a11dc228c71255dbc664f7bd176aad18bc9c9245c6fd061f&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+<a name="show-the-current-line-items-in-smart-phone-only-for-the-collapsed-order-summary"></a>
+
+## Show cart items when the order summary is collapsed
+
+https://github.com/user-attachments/assets/d7e081d1-4193-4ae2-a346-251a36f0ef58
+
+When the order summary is collapsed, **Your current cart** still shows the product name, quantity, price, and total at the top of checkout. Expand the summary to see how shipping contributes to the total.
+
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/components/utilities/stylehelper)
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
