@@ -135,7 +135,11 @@ When the order summary is collapsed, **Your current cart** still shows the produ
 - [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Block the checkout with "COMING SOON!" message and clear the cart if a larger quantity is given than allowed one
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/250228238-0936efde-b81a-44ef-876c-834271e62a02.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T083057Z&X-Amz-Expires=300&X-Amz-Signature=0adb3f9e175f8f0290503f7ef75319182f78cff6482c7ed6d184caed9d20ef5b&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+
+https://github.com/user-attachments/assets/ff37296b-8bf3-4972-8c48-867e66d05dc8
+
+See how a checkout UI extension blocks checkout with a “COMING SOON!” message. When the quantity exceeds the configured limit, the cart is automatically cleared and the buyer sees “Your cart is empty.”
+
 - [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Set cart attributes in checkout in combination with Liquid and JavaScript in theme
