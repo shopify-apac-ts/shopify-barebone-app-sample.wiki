@@ -91,6 +91,8 @@ Compare payment methods at the same checkout. Express shipping offers five optio
 
 https://github.com/user-attachments/assets/b597a4bd-d601-4fbf-8d60-96885665a64b
 
+Create a web pixel and look for the green **Web** badge in **Customer events**. Follow a test order in the browser console to see GA4 validate events from `add_to_cart` to `purchase`.
+
 - [Dev. doc](https://shopify.dev/docs/api/pixels/customer-events)
 - [Get the code](../blob/main/extensions/my-web-pixel-ext)
 
