@@ -109,7 +109,11 @@ See how a product metafield determines which item to offer after checkout. Find 
 # [Checkout UI Extensions](https://shopify.dev/docs/api/checkout-ui-extensions)
 
 ## Provide the same upsell and review as post-purchase with IP address blocking
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263059692-cef62252-bdbf-4774-8588-48430414384e.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082946Z&X-Amz-Expires=300&X-Amz-Signature=5e05886185466d3ec20f8425104c9399e01a36e10a4452784ab6b77df8096748&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
+
+https://github.com/user-attachments/assets/62f3227b-2cfa-4b00-8c3f-b111db701e19
+
+This checkout UI extension reuses the upsell and review features from the [Post-purchase demo](#post-purchase) so buyers can add an item and leave a rating before payment. In Shopify Admin, find the added item in the order details and the rating in a customer metafield.
+
 - [Dev. doc](https://shopify.dev/docs/api/checkout-ui-extensions/unstable/apis/checkoutapi)
 - [Get the code](../blob/main/extensions/my-checkout-ui-ext)
 
