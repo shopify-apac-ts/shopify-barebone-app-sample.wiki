@@ -99,9 +99,12 @@ Create a web pixel and look for the green **Web** badge in **Customer events**. 
 # [Post-purchase](https://shopify.dev/docs/apps/checkout/product-offers/post-purchase)
 
 ## Upsell products set in each metafield and get the shop review score in the post-purchase flow
-[Demo](https://github-production-user-asset-6210df.s3.amazonaws.com/899580/263058947-b7fd321e-0035-4e61-ba4a-7ca04657c26a.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240708%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240708T082928Z&X-Amz-Expires=300&X-Amz-Signature=97854f5cb26e3eb24ff7193e53ac69d2e3b0bad5d6010734342d76b70e9b96ae&X-Amz-SignedHeaders=host&actor_id=51451931&key_id=0&repo_id=586176785)
-- [Dev. doc](https://shopify.dev/docs/apps/checkout/product-offers/post-purchase/getting-started)
-- [Get the code](../blob/main/extensions/my-post-purchase-ext)
+
+https://github.com/user-attachments/assets/d59ff060-1c85-49f4-acc9-a474b491f986
+
+See how a product metafield determines which item to offer after checkout. Find the added item in the order timeline and the buyer’s rating in a customer metafield.
+
+- [Get details](../blob/main/docs/09-postpurchase.md)
 
 # [Checkout UI Extensions](https://shopify.dev/docs/api/checkout-ui-extensions)
 
