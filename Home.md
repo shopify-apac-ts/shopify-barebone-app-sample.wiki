@@ -143,7 +143,11 @@ See how a checkout UI extension blocks checkout with a “COMING SOON!” messag
 - [Get details](../blob/main/docs/10-checkoutui.md)
 
 ## Set cart attributes in checkout in combination with Liquid and JavaScript in theme
-[Demo](https://github.com/user-attachments/assets/25527156-93e2-4441-baee-bf020eb36e5b)
+
+https://github.com/user-attachments/assets/05a01248-34b9-4645-bac5-7aa71d845c8e
+
+Watch the storefront cart and checkout stay in sync as you change a cart attribute. In Shopify Admin, compare **Additional details** on two orders to see how selecting `None` leaves the value blank.
+
 - [Get details](../blob/main/docs/10-checkoutui.md)
 
 ### TIPS
